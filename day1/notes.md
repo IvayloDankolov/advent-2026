@@ -2,4 +2,8 @@ Alrighty. I'd better set up a hello world before we actually open the problem.
 
 OK, I somehow ended up feeling so lazy I circled back into writing a bash shortcut. At least it's not a multi-environment runner and benchmarker this time, pinky promise.
 
+## Part a
 
+Jason from NotJustBikes would be sad. Why would you ever abandon trains?
+
+Well, as for the problem itself, I mean it's about as classic as it gets. Using builtin hashmaps feels like cheating because it just does the job in liner time (amortized), but it's not like you'd be unaware that this can be done quickly if you've ever done 

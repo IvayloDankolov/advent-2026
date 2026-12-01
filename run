@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PROBLEM=$1
+PROBLEM="$1"
 
 if [ -z "$PROBLEM" ]; then
   echo "Maybe run an actual problem"
@@ -16,4 +16,11 @@ if [[ ! "$NUM" =~ ^[0-9]+$ ]] || [[ "$PART" != "a" && "$PART" != "b" ]]; then
   exit 1
 fi
 
-python3 day$NUM/$PART.py
+if [[ "$2" = "e" ]]; then
+  INPUT="day$NUM/example.in"
+else 
+  INPUT="day$NUM/personal.in"
+fi
+
+
+python3 day$NUM/$PART.py "$INPUT" "${@:3}"
