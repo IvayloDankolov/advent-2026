@@ -1,0 +1,19 @@
+#!/bin/bash
+
+PROBLEM=$1
+
+if [ -z "$PROBLEM" ]; then
+  echo "Maybe run an actual problem"
+  echo "Example: ./run 1a"
+  exit 1
+fi
+
+NUM="${PROBLEM%?}"
+PART="${PROBLEM: -1}"
+
+if [[ ! "$NUM" =~ ^[0-9]+$ ]] || [[ "$PART" != "a" && "$PART" != "b" ]]; then
+  echo "Nice try"
+  exit 1
+fi
+
+python3 day$NUM/$PART.py
