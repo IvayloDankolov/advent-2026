@@ -11,7 +11,7 @@ Sorry, entire Python dev community. It's a preference thing.
 
 ## How to run it
 
-Get a Python interpreter if you've been living under a rock, open folder, run a or b version. Do recall what I said about being lazy
+Get a Python 3 interpreter if you've been living under a rock, `chmod +x run` if you want the helper script, then `./run 1a [e]`. If you don't like my file shorthand, then just python run each file without the shell script.
 
 
 ## Spoiler disclaimer
