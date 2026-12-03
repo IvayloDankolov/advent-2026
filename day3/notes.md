@@ -25,3 +25,12 @@ The only question is whether anything actually beats a straightforward scan here
 Yeah I'm just going to stop going on tangents and implement the O(n^3) walk it at this point.
 
 And that's a begrudging star. 
+
+
+## Part b
+
+Egad, they're multiplying. Those poor visualisations don't really work when you're not using a square font. I was sort of hoping the twist would be do rectangle instead so I could do the neat masking thing while still keeping it cubic.
+
+But no, we just have to go and add a quartic dimension. I mean, other than now also having more possible strides (along both x and y) to check, it doesn't really change the approach from part a where we just have to anchor to the top-left vertex rather than naively checking all combinations. We're still guaranteed a top vertex here.
+
+And with some dissatisfaction, we get the second star. It didn't help that it took 10 tries to get the xstride/ystride limits so they wouldn't be subtly off by one. That wall of shame shall remain uncommitted.
