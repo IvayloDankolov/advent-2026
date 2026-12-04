@@ -107,3 +107,22 @@ More importantly, though, the square worst case only really holds true on arbitr
 I guess we aren't quite done going through the stages of grief yet. 
 
 I don't actually think I have the theory off the top of my head to do this, so we'll be doing a short research break.
+
+### Getting convoluted
+
+So some soul searching later (euphemism for looking up articles on the internet about modulo rings), and of course it's FFT.
+
+And the reason is what we're really doing here is asking a question about convolutions. Let's say we're comparing the sets of: `{a1, ..., an} vs {b1, ..., bn}`. If they were encoded as polynomials, then `(x^a1 + ... + x^an) * (x ^ (-b1) ... + x^ (-bn))` is precisely the encoding of the differences. That is, each power that shows up in the multiple is a possible difference and its coefficient also counts how many overlaps you get.
+
+But the reason this is more than just a random game of algebra is that in the frequency domain this is a straight dot product, so with some help of FFT to translate back and forth we're only paying `O(nlogn)`
+
+A particularly vicious difficulty ramp.
+
+Now ideally we don't want to make `k^2` FFTs here. And we don't have to. If we go back to the original problem I translated to this, if we just had one set of positions to find the minimal ring for, that's just one polynomial multiplication: the set converted multiplied to its own inverse! But that doesn't work for us as, like I pointed out above, we don't care about overlapping positions of the same letter.
+
+But this is where this not just identifying all gaps, but also counting them helps. We can just remove the count of the gaps between every individual sets of letters to itself. So `O(k)` ultimately, or a static 7 for our particular problem.
+
+And I think `O(k·n·logn)` is about as good as we'll possibly get it. But boy is that actually quite a bit harder to write.
+
+
+Huzzah, we got there!
