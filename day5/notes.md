@@ -39,3 +39,11 @@ We are of course going to preparse them into nice lambdas because even going for
 ...
 
 Aaand that's the star
+
+## Part two: now with actual button mashing
+
+Well boy aren't we glad we went for the breadth-first search. Putting a limit on the graph is beyond trivial, we just set everything `>=10000` as not a valid vertex.
+
+This is effectively `O(N * M)`, or `O(N)` in this case since it's a fixed limit. I love doing nothing to shave 2 powers off of the algorithm.
+
+`for -> while`, one extra inequality, and boom ,we have another star.
